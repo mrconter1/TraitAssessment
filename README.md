@@ -1,43 +1,33 @@
-# Trait Assessment App
+# Trait Assessment
 
-Welcome to the Trait Assessment App! This web application provides a platform for personal growth and feedback through trait assessments.
+A web app where you rate your own traits and invite other people to rate you, so you can compare how you see yourself with how others see you.
 
-## About
+## How it works
 
-The Trait Assessment App allows users to engage in self-reflection and gather feedback from peers. By focusing on various personality traits and behaviors, users can gain valuable insights into their strengths and areas for improvement.
+1. On the home page you get (or enter) a personal ID. There are no accounts; the ID is your key.
+2. From your page you fill in a self-rating survey.
+3. You create invite links and send them to friends, family or colleagues, who fill in the same survey about you.
+4. A results page that compares self and peer ratings was planned but is not built (the route shows a placeholder).
 
-## Key Features
+The questions and answer alternatives live in `scripts/data/questions.json` and `scripts/data/alternatives.json`.
 
-1. **Personal ID System**: Users can create or use a unique personal ID for easy access and anonymity.
-2. **Self-Assessment**: Complete a comprehensive survey about your own traits and behaviors.
-3. **Peer Feedback**: Invite others to provide their perspective on your traits.
-4. **Survey Management**: Generate and manage survey invitations for peer assessments.
-5. **Result Viewing**: (Coming Soon) Analyze and compare self-assessment results with peer feedback.
+## Status
 
-## How It Works
+Unfinished prototype from 2024. The backend is Netlify Functions on top of FaunaDB, and Fauna has since shut down its service, so the app does not run as-is without moving the functions to another database.
 
-1. **Start**: Enter or generate your personal ID on the home page.
-2. **Dashboard**: Access your personal dashboard to manage surveys and invitations.
-3. **Self-Assessment**: Complete your personal trait survey.
-4. **Invite Peers**: Generate invitation links to send to friends, family, or colleagues for their input.
-5. **Peer Surveys**: Invited individuals can easily access and complete the survey about you.
-6. **Review**: (Coming Soon) View and analyze the compiled results from self and peer assessments.
+## How to run (as built)
 
-## Benefits
+Requires Node.js, the Netlify CLI and a FaunaDB secret in the `DB_KEY` environment variable.
 
-- Gain self-awareness through structured self-reflection
-- Receive honest feedback from peers in a confidential manner
-- Identify personal strengths and areas for growth
-- Track progress over time with multiple assessments
+```bash
+npm install
+node scripts/initDatabase.js   # creates collections and loads the questions
+npm run dev                    # netlify dev: React app plus functions
+```
 
-## Privacy and Security
+## Layout
 
-We take your privacy seriously. All survey responses are confidential, and personal IDs are used to maintain anonymity while allowing for result tracking.
-
-## Get Started
-
-Visit our website and create your personal ID to begin your journey of self-discovery and growth!
-
-## Feedback and Support
-
-We're constantly improving! If you have any suggestions, questions, or need support, please reach out to our team at [contact email/link].
+- `src/` - React app (Create React App, React Router, Tailwind)
+- `functions/` - Netlify Functions: users, surveys, invites, responses
+- `utils/faunaClient.js` - shared database client
+- `scripts/initDatabase.js` - database setup and seed data
